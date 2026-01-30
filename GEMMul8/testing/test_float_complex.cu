@@ -14,7 +14,8 @@
 #define SEED       123456
 #define PHI        0.0, 0.5, 1, 1.5
 #define NUM_MODULI 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
-#if defined(GPU_MEM_MB) && GPU_MEM_MB >= 21000
+//#if defined(GPU_MEM_MB) && GPU_MEM_MB >= 21000
+#if 1
     #define SIZE 1024, 2048, 4096, 8192, 16384
 #else
     #define SIZE 1024, 2048, 4096, 8192

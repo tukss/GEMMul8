@@ -14,7 +14,8 @@
 #define SEED       123456
 #define PHI        0.5, 1, 2, 3, 4
 #define NUM_MODULI 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
-#if defined(GPU_MEM_MB) && GPU_MEM_MB >= 21000
+//#if defined(GPU_MEM_MB) && GPU_MEM_MB >= 21000
+#if 1
     // more than or equal to 24GB
     #define SIZE 1024, 2048, 4096, 8192, 16384
 #else
@@ -318,9 +319,11 @@ void accuracy_check(std::string &deviceName, std::string &dateTime) {
     cudaFree(work_gpu);
     cudaFree(work_gemm);
     cublasDestroy(handle);
+#if defined(CUBLAS_VERSION_1300u2)
     cublasDestroy(handle_ozaki1);
     cudaStreamDestroy(stream);
-    cudaDeviceReset();
+#endif
+    hipDeviceReset();
     outFile.close();
 }
 
@@ -1560,9 +1563,11 @@ void flops_ozaki1_check(std::string &deviceName, std::string &dateTime) {
 
     delete[] work_cpu;
     cudaFree(work_gpu);
+#if defined(CUBLAS_VERSION_1300u2)
     cublasDestroy(handle_ozaki1);
     cudaStreamDestroy(stream);
-    cudaDeviceReset();
+#endif
+    hipDeviceReset();
     outFile.close();
 }
 
